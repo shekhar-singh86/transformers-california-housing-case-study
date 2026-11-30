@@ -6,7 +6,7 @@ This is a new, deliberately small benchmark. It is **not a replication of the nu
 
 ## Run
 
-Python 3.11 is recommended. Create a separate virtual environment, then run:
+The recorded experiment was run using Python 3.12.14. Compatibility with other Python versions has not been verified. Create a separate virtual environment, then run:
 
 ```bash
 python -m venv .venv
