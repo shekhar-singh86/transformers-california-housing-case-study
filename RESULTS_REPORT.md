@@ -4,12 +4,12 @@ This report describes a completed new experiment, not a reproduction of the publ
 
 ## Results
 
-| Model | Test RMSE, mean ± SD | Test MAE, mean ± SD | Mean test R² | Mean training time (s) |
-|---|---:|---:|---:|---:|
-| Mean predictor | 1.1561 ± 0.0120 | 0.9169 ± 0.0126 | -0.0000 | 0.0003 |
-| Ridge regression | 0.7306 ± 0.0176 | 0.5304 ± 0.0025 | 0.6002 | 0.0012 |
-| Gradient-boosted trees | 0.4477 ± 0.0098 | 0.3017 ± 0.0027 | 0.8498 | 0.4362 |
-| Small FT-Transformer | 0.4994 ± 0.0173 | 0.3292 ± 0.0149 | 0.8130 | 109.2346 |
+| Model | Test RMSE, mean ± SD | Test MAE, mean ± SD | Mean test R² |
+|---|---:|---:|---:|
+| Mean predictor | 1.1561 ± 0.0120 | 0.9169 ± 0.0126 | -0.0000 |
+| Ridge regression | 0.7306 ± 0.0176 | 0.5304 ± 0.0025 | 0.6002 |
+| Gradient-boosted trees | 0.4477 ± 0.0098 | 0.3017 ± 0.0027 | 0.8498 |
+| Small FT-Transformer | 0.4994 ± 0.0173 | 0.3292 ± 0.0149 | 0.8130 |
 
 RMSE and MAE use target units of 100,000 US dollars. Means and sample standard deviations summarize three repetitions, using seeds 42, 43, and 44. Each seed controls both the partition and training randomness. These standard deviations are descriptive, not confidence intervals. Test observations can overlap between repetitions.
 
@@ -21,14 +21,16 @@ The original compact FT-style implementation contains 21,889 trainable parameter
 
 Best checkpoint epochs: 87, 134, 103. Total epochs run: 107, 150, 123.
 
-Training times are measured wall-clock times on the recorded CPU environment. Transformer timings include validation passes and checkpoint copying, whereas baseline timings cover model fitting. Data download, preprocessing, final test prediction, and export are excluded. These timings describe the observed run and its procedures; they are not a controlled hardware-efficiency study.
+The comparison in this report concerns prediction errors and does not rank models by training speed. Original timing and hardware records remain in the `results` folder for reproducibility. They were measured in the hosted execution environment used for the experiment, not on the author’s personal computer. Transformer timings include validation passes and checkpoint copying, whereas baseline timings cover model fitting; download, preprocessing, final test prediction, and export are excluded. These records do not constitute a controlled comparison of hardware efficiency.
 
 ## Verification and limits
 
-Saved partitions were checked for disjoint membership within each repetition. The dataset checksum and training-fitted scaler parameters were verified. All twelve error and R-squared results were recalculated from saved predictions, all three transformer checkpoints reproduced their saved test predictions, and summary means and sample standard deviations were independently recomputed. The repeated seed-42 training reproduced all ten trial validation errors exactly on this machine. Software versions, feature names, dataset checksum, and device information are recorded with the results.
+Saved partitions were checked for disjoint membership within each repetition. The dataset checksum and training-fitted scaler parameters were verified. All twelve error and R-squared results were recalculated from saved predictions, all three transformer checkpoints reproduced their saved test predictions, and summary means and sample standard deviations were independently recomputed. The repeated seed-42 training reproduced all ten trial validation errors exactly in the recorded execution environment. Software versions, feature names, dataset checksum, and device information are recorded with the results.
 
 California Housing is a cross-sectional census dataset with a capped target. Random splits can place geographically nearby block groups in different partitions. This experiment does not test forecasting through time or transfer to unseen regions. One dataset, three repetitions, fixed hyperparameters, and different training procedures limit broader comparisons. Published results from Gorishniy et al. (2021) should be discussed separately because the implementation, split protocol, preprocessing, and tuning budget differ.
 
-## Submission use
+## Reproducibility files
 
-Use these measured results to revise Section 8. The archive includes code, a notebook, instructions, exact split indices, learning curves, predictions, checkpoints, and verification records. It is ready for author review and public repository preparation. No public repository has yet been created; add its actual URL to the chapter after publication. This report has not been inserted into the manuscript or ALT-TEXT log.
+The repository contains the experiment script, notebook, dependency specifications, and instructions. The `results` folder retains exact split indices, scaling parameters, learning curves, per-run predictions, transformer checkpoints, summary results, and verification records. The original recorded files may include timing fields even though training times are omitted from this report’s results table and the chapter’s performance comparison.
+
+Run `python verify_results.py --results results` from the repository folder to check the saved results. Consult `README.md` for the complete protocol and instructions for rerunning the experiment.
