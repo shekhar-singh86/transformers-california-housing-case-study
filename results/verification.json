@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "Dataset checksum",
+    "Three disjoint 60/20/20 partitions",
+    "Training-only scaler parameters",
+    "All 12 saved prediction metrics",
+    "Three restored transformer checkpoints",
+    "Mean-predictor definition",
+    "Summary means and sample standard deviations"
+  ],
+  "source_sha256": "4dd4ceed0cef940f5939063573ac1562082b2acf145225a4546d8497dce3811c"
+}

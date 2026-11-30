@@ -1,0 +1,41 @@
+{
+  "mode": "full",
+  "split_seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_proportions": [
+    0.6,
+    0.2,
+    0.2
+  ],
+  "dataset_shape": [
+    20640,
+    8
+  ],
+  "dataset_sha256": "9b9082ab86651a01d663a8e4a70ea14c0b41d0b2bd693bccd3221dcd111e15ca",
+  "target_unit": "100,000 US dollars (1990 census block-group median house value)",
+  "feature_names": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ],
+  "max_epochs": 150,
+  "patience": 20,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0",
+  "torch": "2.15.0+cpu",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "torch_threads": 2,
+  "device": "cpu",
+  "transformer_parameters": 21889,
+  "note": "Fixed configurations, no hyperparameter search. Split seeds also set initialization and minibatch randomness."
+}
