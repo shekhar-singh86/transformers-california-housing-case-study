@@ -58,6 +58,6 @@ Pace, R. K., & Barry, R. (1997). Sparse spatial autoregressions. *Statistics & P
 
 `California_Housing_Case_Study.ipynb` reads the supplied results by default. Its optional run switches reproduce the trial or full experiment in separate output folders. Open it with Jupyter or a compatible notebook application; install Jupyter separately if needed. The command-line experiment does not require Jupyter.
 
-## Public release
+## About this repository
 
-This folder can be uploaded to a public GitHub repository after author review. No repository has been published automatically. Add the actual permanent repository URL to the chapter only after publishing. A software license should be chosen by the author before public release. Dataset and third-party software retain their respective terms.
+This repository provides the code, notebook, and recorded results for the California Housing case study accompanying the chapter “Attention and Transformers: Modern Architectures for Sequence and Tabular Data.” Instructions for running the experiment and verifying the results are provided above. The dataset and third-party software remain subject to their respective terms.
